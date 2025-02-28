@@ -3,12 +3,21 @@
 set -xe
 
 commands=(
-    "DISTRO=m64lp64-s64lp64-u64lp64-k5.10xt-kcdebug-tcxt bitbake linux-xuantie opensbi xuantie-image-lite"
-    "DISTRO=m64lp64-s64lp64-u64lp64-k5.10xt-kcdefault-tcxt bitbake linux-xuantie"
-    "DISTRO=m64lp64-s64lp64-u64lp64-k5.10xt-kcdefault@c906fdv-tcxt bitbake linux-xuantie"
-    "DISTRO=m64lp64-s64lp64-u64lp64-k5.10xt-kcdebug@c906fdv-tcxt bitbake linux-xuantie"
-    "DISTRO=m64lp64-s64lp64-u64lp64-k5.10xt-kcdefault@c908v-tcxt bitbake linux-xuantie"
-    "DISTRO=m64lp64-s64lp64-u64lp64-k5.10xt-kcdebug@c908v-tcxt bitbake linux-xuantie"
+    "DISTRO=rv64-k5.10-debug bitbake linux-xuantie opensbi xuantie-image-lite"
+    "DISTRO=rv64-k5.10-default bitbake linux-xuantie"
+    "DISTRO=rv64-k5.10-default@c906fdv bitbake linux-xuantie"
+    "DISTRO=rv64-k5.10-kcdebug@c906fdv bitbake linux-xuantie"
+    "DISTRO=rv64-k5.10-default@c908v bitbake linux-xuantie"
+    "DISTRO=rv64-k5.10-kcdebug@c908v bitbake linux-xuantie"
+    "DISTRO=rv64-k5.10-kcdebug@c908v bitbake optee-os"
+    "DISTRO=rv64-k5.10-kcdebug@c908v bitbake trusted-firmware-a"
+    "DISTRO=rv64-k5.10-kcdebug@c908v bitbake optee-os-fpga"
+    "DISTRO=rv64-k5.10-kcdebug@c908v bitbake trusted-firmware-a-fpga"
+    "DISTRO=rv64-k5.10-debug bitbake optee-os"
+    "DISTRO=rv64-k5.10-debug bitbake trusted-firmware-a"
+    "DISTRO=rv64-k5.10-debug bitbake optee-os-fpga"
+    "DISTRO=rv64-k5.10-debug bitbake trusted-firmware-a-fpga"
+    "DISTRO=rv64-k5.10-debug bitbake optee-client optee-examples optee-test"
 )
 
 for cmd in "${commands[@]}"; do

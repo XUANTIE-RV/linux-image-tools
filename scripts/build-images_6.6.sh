@@ -1,15 +1,20 @@
 #!/bin/bash
 
 commands=(
-    "DISTRO=m64lp64-s64lp64-u64lp64-k6.6ry-kcdebug-tcxt bitbake xuantie-image-lite"
-    "DISTRO=m64lp64-s64lp64-u64lp64-k6.6ry-kcdebug-tcxt bitbake  u-boot"
-    "DISTRO=m64lp64-s64lp64-u64lp64-k6.6ry-kcdebug-tcxt bitbake u-boot-fpga"
-    "DISTRO=m64lp64-s64lp64-u64lp64-k6.6ry-kcdefault-tcxt bitbake xuantie-image-lite"
-    "DISTRO=m64lp64-s64lp64-u64lp64-k6.6ry-kcdefault-tcxt bitbake linux-xuantie"
-    "DISTRO=m32ilp32-s32ilp32-u32ilp32-k6.6ry-kcdebug-tcxt bitbake xuantie-image-lite"
-    "DISTRO=m32ilp32-s32ilp32-u32ilp32-k6.6ry-kcdebug-tcxt bitbake  u-boot"
-    "DISTRO=m32ilp32-s32ilp32-u32ilp32-k6.6ry-kcdebug-tcxt bitbake u-boot-fpga"
-    "DISTRO=m32ilp32-s32ilp32-u32ilp32-k6.6ry-kcdefault-tcxt bitbake linux-xuantie"
+    "DISTRO=rv64-k6.6-debug bitbake xuantie-image-lite"
+    "DISTRO=rv64-k6.6-debug bitbake  u-boot"
+    "DISTRO=rv64-k6.6-debug bitbake u-boot-fpga"
+    "DISTRO=rv64-k6.6-debug bitbake optee-os"
+    "DISTRO=rv64-k6.6-debug bitbake trusted-firmware-a"
+    "DISTRO=rv64-k6.6-debug bitbake optee-os-fpga"
+    "DISTRO=rv64-k6.6-debug bitbake trusted-firmware-a-fpga"
+    "DISTRO=rv64-k6.6-debug bitbake optee-client optee-examples optee-test"
+    "DISTRO=rv64-k6.6-default bitbake xuantie-image-lite"
+    "DISTRO=rv64-k6.6-default bitbake linux-xuantie"
+    "DISTRO=rv32-k6.6-debug bitbake xuantie-image-lite"
+    "DISTRO=rv32-k6.6-debug bitbake  u-boot"
+    "DISTRO=rv32-k6.6-debug bitbake u-boot-fpga"
+    "DISTRO=rv32-k6.6-default bitbake linux-xuantie"
 )
 
 for cmd in "${commands[@]}"; do

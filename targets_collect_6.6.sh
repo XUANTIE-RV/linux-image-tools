@@ -8,16 +8,16 @@ TOOLS_PATH="tools/bin2ext4"
 DEB_PATH=${ROOT_PATH}"/../tmp-glibc/deploy/deb"
 IMAGE_k230=${ROOT_PATH}"/../../../meta-k230/images/prebuit_20240828"
 OPENTEE_BRINGUP_64k6_PATH=${ROOT_PATH}"/../tmp-glibc/work/riscv64_k6.6ry_kcdebug_tcxt-oe-linux/trusted-firmware-a/2.3-r0/git/build/qemu_xuantie/debug"
-OPENTEE_TEEOS_64k6_PATH=${ROOT_PATH}"/../tmp-glibc/work/riscv64_k6.6ry_kcdebug_tcxt-oe-linux/trusted-firmware-a/2.3-r0/recipe-sysroot/usr/lib/optee-os/out/riscv/core"
+OPENTEE_TEEOS_64k6_PATH=${ROOT_PATH}"/../tmp-glibc/work/riscv64_k6.6ry_kcdebug_tcxt-oe-linux/optee-os/3.15-r0/build/out/riscv/core"
 
 IMAGE_PATH_64k6_DEBUG=${ROOT_PATH}"/../tmp-glibc/deploy/images/riscv64-k6.6ry-kcdebug-tcxt"
 IMAGE_PATH_64k6_DEFAULT=${ROOT_PATH}"/../tmp-glibc/deploy/images/riscv64-k6.6ry-kcdefault-tcxt"
 IMAGE_PATH_32k6_DEBUG=${ROOT_PATH}"/../tmp-glibc/deploy/images/riscv32-k6.6ry-kcdebug-tcxt"
 IMAGE_PATH_32k6_DEFAULT=${ROOT_PATH}"/../tmp-glibc/deploy/images/riscv32-k6.6ry-kcdefault-tcxt"
-IMAGE_PATH_64QEMU_UBOOT=${ROOT_PATH}"/../tmp-glibc/work/riscv64_k6.6ry_kcdebug_tcxt-oe-linux/u-boot/1_2024.10-r0/build/qemu-riscv64_smode_defconfig"
-IMAGE_PATH_64FPGA_UBOOT=${ROOT_PATH}"/../tmp-glibc/work/riscv64_k6.6ry_kcdebug_tcxt-oe-linux/u-boot-fpga/1_2024.10-r0/build/fpga_xuantie_riscv64_smode_defconfig"
-IMAGE_PATH_32QEMU_UBOOT=${ROOT_PATH}"/../tmp-glibc/work/riscv32_k6.6ry_kcdebug_tcxt-oe-linux/u-boot/1_2024.10-r0/build/qemu-riscv32_smode_defconfig"
-IMAGE_PATH_32FPGA_UBOOT=${ROOT_PATH}"/../tmp-glibc/work/riscv32_k6.6ry_kcdebug_tcxt-oe-linux/u-boot-fpga/1_2024.10-r0/build/fpga_xuantie_riscv32_smode_defconfig"
+IMAGE_PATH_64QEMU_UBOOT=${ROOT_PATH}"/../tmp-glibc/work/riscv64-oe-linux/u-boot/1_2024.10-r0/build/qemu-riscv64_smode_defconfig"
+IMAGE_PATH_64FPGA_UBOOT=${ROOT_PATH}"/../tmp-glibc/work/riscv64-oe-linux/u-boot-fpga/1_2024.10-r0/build/fpga_xuantie_riscv64_smode_defconfig"
+IMAGE_PATH_32QEMU_UBOOT=${ROOT_PATH}"/../tmp-glibc/work/riscv32-oe-linux/u-boot/1_2024.10-r0/build/qemu-riscv32_smode_defconfig"
+IMAGE_PATH_32FPGA_UBOOT=${ROOT_PATH}"/../tmp-glibc/work/riscv32-oe-linux/u-boot-fpga/1_2024.10-r0/build/fpga_xuantie_riscv32_smode_defconfig"
 
 
 print_help(){
@@ -243,7 +243,7 @@ do_copy_uboot (){
 #cp k230 image
 do_copy_k230(){
     mkdir -p archived/k230
-    cp -r ${IMAGE_k230}/* archived/k230 && rm -rf archived/k230/post-image.sh
+    cp -r ${IMAGE_k230}/* archived/k230
     if [ $? -ne 0 ]; then
         echo "failed"
         exit -1
@@ -344,7 +344,7 @@ do_copy_rootfs(){
         echo "failed"
         exit -1
     fi
-    cp -r ${ROOT_PATH}"/../../../riscv-toolchain/bin/riscv64-unknown-linux-gnu-gdb" archived/fpga/riscv64-linux-gdb
+    cp -r ${ROOT_PATH}"/../../../riscv-toolchain-gcc/bin/riscv64-unknown-linux-gnu-gdb" archived/fpga/riscv64-linux-gdb
     if [ $? -ne 0 ]; then
         echo "failed"
         exit -1
@@ -404,12 +404,15 @@ do_tarball(){
         echo "failed"
         exit -1
     fi
-    cd ./tmp/sdk_tarball/ && tar -zcvf xuantie-linux-${version}_6.6.tar.gz archived && cd -
+    cd ./tmp/sdk_tarball/  && tar -zcvf xuantie-linux-${version}-optee_6.6.tar.gz archived/fpga/update_dts_cpu_optee.sh  archived/fpga/script/get_images_optee.sh archived/fpga/run_fpga_optee.sh archived/fpga/gdbinit/zsb_rv64_optee.gdbinit archived/fpga/dts/zsb_rv64_optee* archived/images/optee && rm -rf archived/fpga/update_dts_cpu_optee.sh  archived/fpga/script/get_images_optee.sh archived/images/optee && tar -zcvf xuantie-linux-${version}_6.6.tar.gz archived && cd -
     if [ $? -ne 0 ]; then
         echo "failed"
         exit -1
     fi
-    cp ./tmp/sdk_tarball/xuantie-linux-${version}_6.6.tar.gz ./tarball/
+    cp ./tmp/sdk_tarball/xuantie-linux-${version}_6.6.tar.gz ./tarball/ && cp ./tmp/sdk_tarball/xuantie-linux-${version}-optee_6.6.tar.gz ./tarball/
+    if [ "$#" -ge 2 ] && [ -d "$2" ]; then
+        cp $2/xuantie-linux-${version}*.tar.gz ./tarball/
+    fi
     if [ $? -ne 0 ]; then
         echo "failed"
         exit -1
@@ -442,7 +445,7 @@ do_work(){
         echo -e "\033[36m copy ${MACHINE} images\033[0m"
         do_copy_opensbi
         do_copy_rootfs
-        #do_copy_optee
+        do_copy_optee
         do_copy_uboot
         do_copy_kernel
         do_copy_zsb
