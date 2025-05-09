@@ -11,10 +11,10 @@ IMAGE_DEBUG_C906fdv=${ROOT_PATH}"/../tmp-glibc/deploy/images/riscv64-k5.10xt-kcd
 IMAGE_DEFAULT_C908v=${ROOT_PATH}"/../tmp-glibc/deploy/images/riscv64-k5.10xt-kcdefault@c908v-tcxt"
 IMAGE_DEBUG_C908v=${ROOT_PATH}"/../tmp-glibc/deploy/images/riscv64-k5.10xt-kcdebug@c908v-tcxt"
 OPENTEE_BRINGUP_64k5_PATH=${ROOT_PATH}"/../tmp-glibc/work/riscv64_k5.10xt_kcdebug_tcxt-oe-linux/trusted-firmware-a/2.3-r0/git/build/qemu_xuantie/debug"
-OPENTEE_TEEOS_64k5_PATH=${ROOT_PATH}"/../tmp-glibc/work/riscv64_k5.10xt_kcdebug_tcxt-oe-linux/trusted-firmware-a/2.3-r0/recipe-sysroot/usr/lib/optee-os/out/riscv/core"
+OPENTEE_TEEOS_64k5_PATH=${ROOT_PATH}"/../tmp-glibc/work/riscv64_k5.10xt_kcdebug_tcxt-oe-linux/optee-os/3.15-r0/build/out/riscv/core"
 
 OPENTEE_BRINGUP_C908V_64k5_PATH=${ROOT_PATH}"/../tmp-glibc/work/riscv64_k5.10xt_kcdebug@c908v_tcxt-oe-linux/trusted-firmware-a/2.3-r0/git/build/qemu_xuantie/debug"
-OPENTEE_TEEOS_C908V_64k5_PATH=${ROOT_PATH}"/../tmp-glibc/work/riscv64_k5.10xt_kcdebug@c908v_tcxt-oe-linux/trusted-firmware-a/2.3-r0/recipe-sysroot/usr/lib/optee-os/out/riscv/core"
+OPENTEE_TEEOS_C908V_64k5_PATH=${ROOT_PATH}"/../tmp-glibc/work/riscv64_k5.10xt_kcdebug@c908v_tcxt-oe-linux/optee-os/3.15-r0/build/out/riscv/core"
 
 IMAGE_PATH_64k5_DEBUG_ROOTFS=${ROOT_PATH}"/../tmp-glibc/deploy/images/riscv64-k5.10xt-kcdebug-tcxt"
 IMAGE_PATH_64k5_DEBUG=${ROOT_PATH}"/../tmp-glibc/deploy/images/riscv64-k5.10xt-kcdebug-tcxt"
@@ -347,7 +347,7 @@ do_copy_rootfs(){
         echo "failed"
         exit -1
     fi
-    cp -r ${ROOT_PATH}"/../../../riscv-toolchain/bin/riscv64-unknown-linux-gnu-gdb" archived/fpga/riscv64-linux-gdb
+    cp -r ${ROOT_PATH}"/../../../riscv-toolchain-gcc/bin/riscv64-unknown-linux-gnu-gdb" archived/fpga/riscv64-linux-gdb
     if [ $? -ne 0 ]; then
         echo "failed"
         exit -1

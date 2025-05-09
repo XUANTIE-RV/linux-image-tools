@@ -2,22 +2,24 @@
 
 set -ex
 
+SCRIPT_DIR="$(cd -- "$(dirname "$0")" >/dev/null 2>&1 ; pwd -P )"
+
 ROOT_PATH=`pwd`
 TOOLS_PATH="tools/bin2ext4"
 
 DEB_PATH=${ROOT_PATH}"/../tmp-glibc/deploy/deb"
 IMAGE_k230=${ROOT_PATH}"/../../../meta-k230/images/prebuit_20240828"
 OPENTEE_BRINGUP_64k6_PATH=${ROOT_PATH}"/../tmp-glibc/work/riscv64_k6.6ry_kcdebug_tcxt-oe-linux/trusted-firmware-a/2.3-r0/git/build/qemu_xuantie/debug"
-OPENTEE_TEEOS_64k6_PATH=${ROOT_PATH}"/../tmp-glibc/work/riscv64_k6.6ry_kcdebug_tcxt-oe-linux/trusted-firmware-a/2.3-r0/recipe-sysroot/usr/lib/optee-os/out/riscv/core"
+OPENTEE_TEEOS_64k6_PATH=${ROOT_PATH}"/../tmp-glibc/work/riscv64_k6.6ry_kcdebug_tcxt-oe-linux/optee-os/3.15-r0/build/out/riscv/core"
 
 IMAGE_PATH_64k6_DEBUG=${ROOT_PATH}"/../tmp-glibc/deploy/images/riscv64-k6.6ry-kcdebug-tcxt"
 IMAGE_PATH_64k6_DEFAULT=${ROOT_PATH}"/../tmp-glibc/deploy/images/riscv64-k6.6ry-kcdefault-tcxt"
 IMAGE_PATH_32k6_DEBUG=${ROOT_PATH}"/../tmp-glibc/deploy/images/riscv32-k6.6ry-kcdebug-tcxt"
 IMAGE_PATH_32k6_DEFAULT=${ROOT_PATH}"/../tmp-glibc/deploy/images/riscv32-k6.6ry-kcdefault-tcxt"
-IMAGE_PATH_64QEMU_UBOOT=${ROOT_PATH}"/../tmp-glibc/work/riscv64_k6.6ry_kcdebug_tcxt-oe-linux/u-boot/1_2024.10-r0/build/qemu-riscv64_smode_defconfig"
-IMAGE_PATH_64FPGA_UBOOT=${ROOT_PATH}"/../tmp-glibc/work/riscv64_k6.6ry_kcdebug_tcxt-oe-linux/u-boot-fpga/1_2024.10-r0/build/fpga_xuantie_riscv64_smode_defconfig"
-IMAGE_PATH_32QEMU_UBOOT=${ROOT_PATH}"/../tmp-glibc/work/riscv32_k6.6ry_kcdebug_tcxt-oe-linux/u-boot/1_2024.10-r0/build/qemu-riscv32_smode_defconfig"
-IMAGE_PATH_32FPGA_UBOOT=${ROOT_PATH}"/../tmp-glibc/work/riscv32_k6.6ry_kcdebug_tcxt-oe-linux/u-boot-fpga/1_2024.10-r0/build/fpga_xuantie_riscv32_smode_defconfig"
+IMAGE_PATH_64QEMU_UBOOT=${ROOT_PATH}"/../tmp-glibc/work/riscv64-oe-linux/u-boot/1_2024.10-r0/build/qemu-riscv64_smode_defconfig"
+IMAGE_PATH_64FPGA_UBOOT=${ROOT_PATH}"/../tmp-glibc/work/riscv64-oe-linux/u-boot-fpga/1_2024.10-r0/build/fpga_xuantie_riscv64_smode_defconfig"
+IMAGE_PATH_32QEMU_UBOOT=${ROOT_PATH}"/../tmp-glibc/work/riscv32-oe-linux/u-boot/1_2024.10-r0/build/qemu-riscv32_smode_defconfig"
+IMAGE_PATH_32FPGA_UBOOT=${ROOT_PATH}"/../tmp-glibc/work/riscv32-oe-linux/u-boot-fpga/1_2024.10-r0/build/fpga_xuantie_riscv32_smode_defconfig"
 
 
 print_help(){
@@ -344,7 +346,7 @@ do_copy_rootfs(){
         echo "failed"
         exit -1
     fi
-    cp -r ${ROOT_PATH}"/../../../riscv-toolchain/bin/riscv64-unknown-linux-gnu-gdb" archived/fpga/riscv64-linux-gdb
+    cp -r ${ROOT_PATH}"/../../../riscv-toolchain-gcc/bin/riscv64-unknown-linux-gnu-gdb" archived/fpga/riscv64-linux-gdb
     if [ $? -ne 0 ]; then
         echo "failed"
         exit -1
@@ -359,6 +361,22 @@ do_copy_zsb(){
     cp ${IMAGE_PATH_64k6_DEBUG}/zero_stage_boot.elf archived/images/zsb/zero_stage_boot-rv64.elf
     cp ${IMAGE_PATH_32k6_DEBUG}/zero_stage_boot.bin archived/images/zsb/zero_stage_boot-rv32.bin
     cp ${IMAGE_PATH_32k6_DEBUG}/zero_stage_boot.elf archived/images/zsb/zero_stage_boot-rv32.elf
+}
+
+do_copy_tools(){
+    echo -e "\033[32m === copy tools ==\033[0m"
+    set -x
+    mkdir -p archived/
+    if [ $? -ne 0 ]; then
+        echo "failed"
+        exit -1
+    fi
+    cp -rfd ${SCRIPT_DIR}/tools  archived/
+    if [ $? -ne 0 ]; then
+        echo "failed"
+        exit -1
+    fi
+    set +x
 }
 
 # copy deb
@@ -422,6 +440,7 @@ do_work(){
     cmd_args=$*
 
     echo -e "\033[32m === copy images, go through every MACHINE and copy target images ==\033[0m"
+    do_copy_tools
     BUILD_INFO_FILE=`find ${ROOT_PATH}/../buildhistory/  -name build-id.txt`
     echo "BUILD_INFO_FILE="${BUILD_INFO_FILE}
     for file in ${BUILD_INFO_FILE}
