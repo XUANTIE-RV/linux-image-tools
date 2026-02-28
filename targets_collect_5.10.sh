@@ -2,6 +2,8 @@
 
 set -ex
 
+SCRIPT_DIR="$(cd -- "$(dirname "$0")" >/dev/null 2>&1 ; pwd -P )"
+
 ROOT_PATH=`pwd`
 TOOLS_PATH="tools/bin2ext4"
 
@@ -21,6 +23,8 @@ IMAGE_PATH_64k5_DEBUG=${ROOT_PATH}"/../tmp-glibc/deploy/images/riscv64-k5.10xt-k
 IMAGE_PATH_64k5_DEFAULT=${ROOT_PATH}"/../tmp-glibc/deploy/images/riscv64-k5.10xt-kcdefault-tcxt"
 IMAGE_PATH_64QEMU_UBOOT=${ROOT_PATH}"/../tmp-glibc/work/riscv64_k5.10xt_kcdebug_tcxt-oe-linux/u-boot/1_2024.10-r0/build/qemu-riscv64_smode_defconfig"
 IMAGE_PATH_64FPGA_UBOOT=${ROOT_PATH}"/../tmp-glibc/work/riscv64_k5.10xt_kcdebug_tcxt-oe-linux/u-boot-fpga/1_2024.10-r0/build/fpga_xuantie_riscv64_smode_defconfig"
+
+VERSION="$1"
 
 print_help(){
     echo -e "\033[32m ===\t\t This is a script used to generate Linux SDK \t\t\t==\033[0m"
@@ -406,12 +410,12 @@ do_tarball(){
         echo "failed"
         exit -1
     fi
-    cd ./tmp/sdk_tarball/ && tar -zcvf xuantie-linux-${version}_5.10.tar.gz archived && cd -
+    cd ./tmp/sdk_tarball/ && tar -zcvf xuantie-linux-${version}-5.10.tar.gz archived && cd -
     if [ $? -ne 0 ]; then
         echo "failed"
         exit -1
     fi
-    cp ./tmp/sdk_tarball/xuantie-linux-${version}_5.10.tar.gz ./tarball/
+    cp ./tmp/sdk_tarball/xuantie-linux-${version}-5.10.tar.gz ./tarball/
     if [ $? -ne 0 ]; then
         echo "failed"
         exit -1
@@ -452,6 +456,8 @@ do_work(){
         do_tarball $cmd_args
         #break
     done
+    mkdir -p ${SCRIPT_DIR}/${VERSION}
+    mv tarball ${SCRIPT_DIR}/${VERSION}
     do_copy_deb $cmd_args
 }
 
