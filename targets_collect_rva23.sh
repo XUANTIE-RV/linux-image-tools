@@ -8,6 +8,9 @@ IMAGEDIR_NAME="images-rva23"
 SKIP_64k6_DEFAULT_KERNEL_IMAGE=${SKIP_64k6_DEFAULT_KERNEL_IMAGE:-"false"}
 SKIP_64k6_DEBUG_KERNEL_IMAGE=${SKIP_64k6_DEBUG_KERNEL_IMAGE:-"false"}
 SKIP_XT_C930V_DEB=${SKIP_XT_C930V_DEB:-"false"}
+SKIP_XT_C925V_DEB=${SKIP_XT_C925V_DEB:-"false"}
+SKIP_XT_C9501FDVKMT_DEB=${SKIP_XT_C9501FDVKMT_DEB:-"false"}
+SKIP_XT_C9501FDVKT_DEB=${SKIP_XT_C9501FDVKT_DEB:-"false"}
 
 VERSION="$1"
 
@@ -136,8 +139,7 @@ do_copy_zsb(){
     echo -e "\033[32m === copy zsb, all of them will be copied ==\033[0m"
     set -x
     mkdir -p archived/${IMAGEDIR_NAME}/zsb
-    cp ${IMAGE_PATH_64k6_DEFAULT}/zero_stage_boot.bin archived/${IMAGEDIR_NAME}/zsb/zero_stage_boot-rv64.bin
-    cp ${IMAGE_PATH_64k6_DEFAULT}/zero_stage_boot.elf archived/${IMAGEDIR_NAME}/zsb/zero_stage_boot-rv64.elf
+    cp ${IMAGE_PATH_64k6_DEFAULT}/zero_stage_boot* archived/${IMAGEDIR_NAME}/zsb/
 }
 
 do_copy_tools(){
@@ -174,6 +176,18 @@ do_copy_deb(){
     if [ "${SKIP_XT_C930V_DEB}" = "false" ] ; then
         cp -r ${DEB_PATH}/xt-c930v-cp deb/xt-c930v-cp
         cp -r ${DEB_PATH}/xt-c930v-cp_external/* deb/xt-c930v-cp
+    fi
+    if [ "${SKIP_XT_C925V_DEB}" = "false" ] ; then
+        cp -r ${DEB_PATH}/xt-c9251fdvkt deb/xt-c9251fdvkt
+        cp -r ${DEB_PATH}/xt-c9251fdvkt_external/* deb/xt-c9251fdvkt
+    fi
+    if [ "${SKIP_XT_C9501FDVKMT_DEB}" = "false" ] ; then
+        cp -r ${DEB_PATH}/xt-c9501fdvkmt deb/xt-c9501fdvkmt
+        cp -r ${DEB_PATH}/xt-c9501fdvkmt_external/* deb/xt-c9501fdvkmt
+    fi
+    if [ "${SKIP_XT_C9501FDVKT_DEB}" = "false" ] ; then
+        cp -r ${DEB_PATH}/xt-c9501fdvkt deb/xt-c9501fdvkt
+        cp -r ${DEB_PATH}/xt-c9501fdvkt_external/* deb/xt-c9501fdvkt
     fi
     cd deb
     for i in `ls`; do

@@ -17,7 +17,7 @@ compile_packages "c908v_v2"   "coremark" "dhrystone" "whetstone" "linpack" "stre
 compile_packages "c906fdv"    "coremark" "dhrystone" "whetstone" "linpack" "stream"
 compile_packages "c907fdvm"   "coremark" "dhrystone" "whetstone" "linpack" "stream"
 compile_packages "c908v"      "coremark" "dhrystone" "whetstone" "linpack" "stream" "aibench"
-compile_packages "c920v2"     "coremark" "dhrystone" "whetstone" "linpack" "stream"
+compile_packages "c920v2"     "coremark" "dhrystone" "whetstone" "linpack" "stream" "aibench"
 compile_packages "r908fdv"    "coremark" "dhrystone" "whetstone" "linpack" "stream" "aibench"
 compile_packages "c920v3"     "coremark" "dhrystone" "whetstone" "linpack" "stream" "aibench"
 compile_packages "c910v2"     "coremark" "dhrystone" "whetstone" "linpack" "stream"

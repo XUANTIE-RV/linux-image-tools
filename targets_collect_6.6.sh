@@ -449,12 +449,10 @@ do_copy_zsb(){
     set -x
     mkdir -p archived/images/zsb
     if [ "${SKIP_RV64_IMAGE}" = "false" ] ; then
-        cp ${IMAGE_PATH_64k6_DEBUG}/zero_stage_boot.bin archived/images/zsb/zero_stage_boot-rv64.bin
-        cp ${IMAGE_PATH_64k6_DEBUG}/zero_stage_boot.elf archived/images/zsb/zero_stage_boot-rv64.elf
+        cp ${IMAGE_PATH_64k6_DEBUG}/zero_stage_boot* archived/images/zsb/
     fi
     if [ "${SKIP_RV32_IMAGE}" = "false" ] ; then
-        cp ${IMAGE_PATH_32k6_DEBUG}/zero_stage_boot.bin archived/images/zsb/zero_stage_boot-rv32.bin
-        cp ${IMAGE_PATH_32k6_DEBUG}/zero_stage_boot.elf archived/images/zsb/zero_stage_boot-rv32.elf
+        cp ${IMAGE_PATH_32k6_DEBUG}/zero_stage_boot* archived/images/zsb/
     fi
 }
 

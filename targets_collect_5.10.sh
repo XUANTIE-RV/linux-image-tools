@@ -363,8 +363,7 @@ do_copy_zsb(){
     echo -e "\033[32m === copy zsb, all of them will be copied ==\033[0m"
     set -x
     mkdir -p archived/images/zsb
-    cp ${IMAGE_PATH_64k5_DEBUG_ROOTFS}/zero_stage_boot.bin archived/images/zsb/zero_stage_boot-rv64.bin
-    cp ${IMAGE_PATH_64k5_DEBUG_ROOTFS}/zero_stage_boot.elf archived/images/zsb/zero_stage_boot-rv64.elf
+    cp ${IMAGE_PATH_64k5_DEBUG_ROOTFS}/zero_stage_boot* archived/images/zsb/
 }
 
 # copy deb
